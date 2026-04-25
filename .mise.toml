@@ -1,0 +1,143 @@
+[tools]
+node = "22"
+deno = "latest"
+supabase = "latest"
+
+[env]
+SUPABASE_URL = "http://127.0.0.1:54321"
+
+[tasks.install]
+description = "Install all dependencies"
+run = "bash scripts/install.sh"
+
+[tasks.supabase]
+alias = "sb"
+description = "Start Supabase only (database, auth, storage)"
+run = """
+if [ ! -f supabase/config.toml ]; then
+  echo "⚠️  supabase/config.toml not found. Run 'mise run configure' first."
+  exit 1
+fi
+
+supabase start
+echo ""
+echo "✓ Supabase services started"
+echo "  API:      http://127.0.0.1:54321"
+echo "  Studio:   http://127.0.0.1:54323"
+echo "  Inbucket: http://127.0.0.1:54324"
+"""
+
+[tasks."supabase:function"]
+alias = "backend"
+description = "Start Supabase Edge Functions"
+run = "supabase functions serve --env-file supabase/functions/.env.local --no-verify-jwt"
+
+[tasks."supabase:stop"]
+description = "Stop Supabase"
+run = "supabase stop"
+
+[tasks.mobile]
+alias = "m"
+description = "Start Expo mobile app"
+dir = "mobile"
+run = "npx expo start --go"
+
+[tasks."mobile:ios"]
+description = "Start Expo on iOS simulator"
+dir = "mobile"
+run = "npx expo start --ios"
+
+[tasks."mobile:android"]
+description = "Start Expo on Android emulator"
+dir = "mobile"
+run = "npx expo start --android"
+
+[tasks."mobile:run"]
+description = "Run Expo dev server"
+dir = "mobile"
+run = "npx expo start --go"
+
+[tasks."mobile:run:ios"]
+description = "Run native iOS app on device/simulator"
+dir = "mobile"
+run = "npx expo run:ios --device"
+
+[tasks."mobile:run:android"]
+description = "Run native Android app on device"
+dir = "mobile"
+run = "npx expo run:android --device"
+
+
+
+[tasks."mobile:crun:ios"]
+description = "Clean prebuild then run native iOS"
+dir = "mobile"
+run = "npx expo prebuild --clean --platform ios && npx expo run:ios --device"
+
+[tasks."mobile:crun:android"]
+description = "Clean prebuild then run native Android"
+dir = "mobile"
+run = "npx expo prebuild --clean --platform android && npx expo run:android --device"
+
+[tasks.frontend]
+alias = "f"
+description = "Start Next.js dev server"
+dir = "frontend"
+run = "npm run dev"
+
+[tasks."frontend:build"]
+description = "Build Next.js for production"
+dir = "frontend"
+run = "npm run build"
+
+[tasks."frontend:start"]
+description = "Start Next.js production server"
+dir = "frontend"
+run = "npm run start"
+
+[tasks.trigger]
+alias = "t"
+description = "Start Trigger.dev dev server"
+dir = "trigger"
+run = "npx trigger.dev@latest dev"
+
+[tasks.configure]
+description = "Configure environment variables with local Supabase credentials"
+run = "bash scripts/configure.sh"
+
+[tasks."setup:prod"]
+alias = "prod-setup"
+description = "Interactive setup wizard for production environment"
+run = "zsh scripts/dev-to-prod.sh"
+
+[tasks.status]
+description = "Check status of all services"
+run = "supabase status"
+
+[tasks.outdated]
+description = "Check for outdated packages in all projects"
+run = """
+echo "📦 Frontend:"
+cd frontend && npm outdated || true
+echo ""
+echo "📱 Mobile:"
+cd mobile && npm outdated || true
+echo ""
+echo "⚡ Trigger:"
+cd trigger && npm outdated || true
+"""
+
+[tasks.update]
+description = "Update all packages to latest versions"
+run = """
+echo "📦 Updating frontend..."
+cd frontend && npm update
+echo ""
+echo "📱 Updating mobile..."
+cd mobile && npm update
+echo ""
+echo "⚡ Updating trigger..."
+cd trigger && npm update
+echo ""
+echo "✓ All packages updated"
+"""

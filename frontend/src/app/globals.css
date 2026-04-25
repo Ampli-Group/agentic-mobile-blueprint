@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #FCFAF7;
+  --color-cream-dark: #EDE9E3;
+  --color-slate-deep: #1B2030;
+  --color-emerald-glow: #10B981;
+}

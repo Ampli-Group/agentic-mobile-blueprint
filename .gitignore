@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.next/
+
+# Environment
+.env
+.env.local
+.env*.local
+**/.env.local
+**/.env*.local
+
+# Allow .env.example files
+!.env.example
+!**/.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Mise
+.mise.local.toml
+
+# Expo
+.expo/
+
+# Trigger.dev
+.trigger/
+
+# Supabase (generated from template)
+supabase/config.toml
