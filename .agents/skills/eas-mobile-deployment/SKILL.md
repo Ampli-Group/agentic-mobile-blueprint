@@ -138,4 +138,4 @@ EAS stores them encrypted and uses them during cloud builds/submissions.
 
 ## Reference
 
-See [eas.json](.agent/skills/eas-mobile-deployment/references/eas.json) for the complete configuration template with submit profiles.
+See [eas.json](references/eas.json) for the complete configuration template with submit profiles.

@@ -2,7 +2,7 @@
 
 This document helps LLM agents understand the codebase structure, environment, and available tooling.
 
-For coding patterns and conventions, see the skills in `.agent/skills/`.
+For coding patterns and conventions, see the skills in `.agents/skills/`.
 
 ## Task Workflow
 
@@ -28,7 +28,7 @@ This gives you three verification channels for every change:
 
 ### 2. Implement
 
-Write the code changes. Use the skills in `.agent/skills/` for coding patterns.
+Write the code changes. Use the skills in `.agents/skills/` for coding patterns.
 
 ### 3. Verify
 
@@ -59,7 +59,7 @@ Summarize what was done, what was verified, and include any screenshots or log o
 ├── trigger/           # Background jobs and workflows
 ├── workflows/         # GitHub Actions CI/CD
 ├── scripts/           # Setup and configuration scripts
-└── .agent/skills/     # Agent skills (coding patterns per layer)
+└── .agents/skills/    # Agent skills (coding patterns per layer)
 ```
 
 ---

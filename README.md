@@ -20,7 +20,7 @@ The production-ready foundation for shipping mobile and web apps. Auth, deployme
 
 **📊 Monitoring** — Sentry, PostHog, and Langfuse wired in from day one
 
-**🤖 Agent-native** — Built-in AI context files under `.agent/skills/` so Cursor, Claude, and Copilot understand the framework out of the box
+**🤖 Agent-native** — Built-in AI context files under `.agents/skills/` so Cursor, Claude, and Copilot understand the framework out of the box
 
 **🚀 Ship from `main`** — Merge to `main` runs path-filtered deploys (Vercel, Supabase, Trigger.dev, mobile) when those parts of the repo change
 
@@ -167,7 +167,7 @@ Each tool has one job. Supabase handles the entire backend. Expo gives you nativ
 
 ## Agent Skills
 
-This framework is built for AI-assisted development. The `agent.md` file gives coding agents full context on the codebase structure, conventions, and verification workflows. The `.agent/skills/` directory contains pattern guides for each layer:
+This framework is built for AI-assisted development. The `AGENTS.md` file gives coding agents full context on the codebase structure, conventions, and verification workflows. The `.agents/skills/` directory contains pattern guides for each layer:
 
 - Edge functions, frontend, and mobile development patterns
 - Sentry, PostHog, and Langfuse integration guides
@@ -181,8 +181,8 @@ Your AI coding assistant (Cursor, Claude, Copilot) can use these to produce code
 
 ```
 ├── .mise.toml       # Tasks and tool versions
-├── agent.md         # AI agent context
-├── .agent/skills/   # AI coding pattern guides
+├── AGENTS.md        # AI agent context
+├── .agents/skills/  # AI coding pattern guides
 ├── frontend/        # Next.js + Tailwind CSS
 ├── mobile/          # React Native + Expo + Tamagui
 ├── supabase/        # Config, migrations, edge functions
