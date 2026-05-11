@@ -70,6 +70,8 @@ Work through the upgrade notes in version order. For each version:
 - For `AGENTS.md`, apply the described changes as a patch rather than overwriting — the project will have customised it.
 - For env vars: add new entries to `.env.local` files and remind the user to fill them in. Run `mise run configure` if the upgrade notes say to.
 - Never touch `mobile/app/`, example screens, or `maestro/` flows — these are owned by the consuming project.
+- **Never copy `.agents/skills/template-upgrade/vX.Y.Z.md` files into the project.** These release notes live only in the blueprint repo. Fetch and read them from GitHub; do not write them to disk.
+- **Never copy `.agents/skills/template-release/` into the project.** The release skill is for cutting blueprint releases — it has no use in a consuming project.
 
 ## Step 5 — Bump local TEMPLATE_VERSION
 
