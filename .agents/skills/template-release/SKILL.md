@@ -1,6 +1,6 @@
 ---
 name: template-release
-description: Cut a new template version — bump VERSION, write upgrade notes, tag and publish a GitHub release. Use when releasing a new version of the agentic-mobile-blueprint template.
+description: Cut a new template version — bump TEMPLATE_VERSION, write upgrade notes, tag and publish a GitHub release. Use when releasing a new version of the agentic-mobile-blueprint template.
 ---
 
 # Release Process
@@ -18,7 +18,7 @@ CI/CD pipelines are not gated on version tags — they trigger on merges to `mai
 
 ## Step 1 — Decide the next version
 
-1. Read `VERSION` to get the current version.
+1. Read `TEMPLATE_VERSION` to get the current version.
 2. Review changes since the last tag:
    ```bash
    git log $(git describe --tags --abbrev=0)..HEAD --oneline
@@ -93,12 +93,12 @@ Step-by-step for a project that already uses a previous version of this template
 3. Run `mise run configure` if new env vars were added.
 ```
 
-## Step 3 — Bump VERSION
+## Step 3 — Bump TEMPLATE_VERSION
 
-Update the `VERSION` file (single line, no `v` prefix):
+Update the `TEMPLATE_VERSION` file (single line, no `v` prefix):
 
 ```bash
-echo "MAJOR.MINOR.PATCH" > VERSION
+echo "MAJOR.MINOR.PATCH" > TEMPLATE_VERSION
 ```
 
 ## Step 4 — Commit and tag
@@ -106,7 +106,7 @@ echo "MAJOR.MINOR.PATCH" > VERSION
 Stage everything, commit, then create an annotated tag:
 
 ```bash
-git add VERSION .agents/skills/template-upgrade/vMAJOR.MINOR.PATCH.md
+git add TEMPLATE_VERSION .agents/skills/template-upgrade/vMAJOR.MINOR.PATCH.md
 git add -A   # any other changed files in the release
 git commit -m "release: vMAJOR.MINOR.PATCH"
 git tag -a vMAJOR.MINOR.PATCH -m "vMAJOR.MINOR.PATCH — <one-line summary>"
@@ -129,4 +129,4 @@ gh release create vMAJOR.MINOR.PATCH \
 - **Upgrade notes cover shared infrastructure only.** App scaffold files (`mobile/app/`, example screens, demo Maestro flows) are replaced by consuming projects — never mention them in upgrade notes.
 - **Never force-push a tag.** Create a new patch release instead.
 - **One release per PR.** Do not bundle multiple feature sets into a single release if they serve different purposes — prefer smaller, focused releases.
-- The `VERSION` file is the single source of truth. Do not derive the version from `package.json` or any other file.
+- The `TEMPLATE_VERSION` file is the single source of truth. Do not derive the version from `package.json` or any other file.

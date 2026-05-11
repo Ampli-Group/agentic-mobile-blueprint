@@ -18,13 +18,13 @@ App scaffold files (`mobile/app/`, example screens) are intentionally excluded.
 Read the local version:
 
 ```bash
-cat VERSION
+cat TEMPLATE_VERSION
 ```
 
 Fetch the template's latest version:
 
 ```
-https://raw.githubusercontent.com/Ampli-Group/agentic-mobile-blueprint/main/VERSION
+https://raw.githubusercontent.com/Ampli-Group/agentic-mobile-blueprint/main/TEMPLATE_VERSION
 ```
 
 If local == latest: nothing to do. Stop here and tell the user they are up to date.
@@ -71,12 +71,12 @@ Work through the upgrade notes in version order. For each version:
 - For env vars: add new entries to `.env.local` files and remind the user to fill them in. Run `mise run configure` if the upgrade notes say to.
 - Never touch `mobile/app/`, example screens, or `maestro/` flows — these are owned by the consuming project.
 
-## Step 5 — Bump local VERSION
+## Step 5 — Bump local TEMPLATE_VERSION
 
 After applying all changes:
 
 ```bash
-echo "X.Y.Z" > VERSION   # the latest template version
+echo "X.Y.Z" > TEMPLATE_VERSION
 ```
 
 ## Step 6 — Report
