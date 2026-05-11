@@ -38,9 +38,16 @@ After every change, verify it works using the appropriate tools:
 |-------|--------------|
 | **Edge functions** | `curl` the endpoint or check `supabase functions logs`. Read the terminal running `mise run supabase:function` for errors. |
 | **Frontend** | Read the terminal running `mise run frontend` for compile errors. Use `browser_navigate` + `browser_snapshot` to visually confirm. Check `browser_console_messages` for runtime errors. |
-| **Mobile** | Test on **both platforms**: start iOS (`mise run mobile:ios`) and Android (`mise run mobile:android`). Read their terminal output for Metro/Expo errors. Use Maestro `list_devices` to see available simulators, then `take_screenshot` + `inspect_view_hierarchy` on each device to visually confirm the UI on both. |
+| **Mobile** | Test on **both platforms**: start iOS (`mise run mobile:ios`) and Android (`mise run mobile:android`). Read their terminal output for Metro/Expo errors. Use Maestro MCP (`list_devices`, `take_screenshot`, `inspect_view_hierarchy`, tap/navigate as needed) on each device to visually confirm the UI on both. |
 | **Database** | Use `browser_navigate` to Supabase Studio (get port from `supabase status`) and verify tables/data with `browser_snapshot`. Or run SQL via `supabase db query`. |
 | **Cross-layer** | Verify each layer touched. E.g. new API + mobile screen = check edge function logs + take mobile screenshot. |
+
+**Mobile — two tracks (do not conflate):**
+
+| Track | Purpose | How |
+|-------|---------|-----|
+| **Regression / pre-deploy** | Repeatable full or smoke coverage before production or in CI | YAML under `maestro/*.yaml`; run with **`maestro test`** (or your CI job). |
+| **Interactive / PR-scoped** | Exercise only the changed UI on simulators | **Maestro MCP** (Cursor or CLI `agent` with MCP): `list_devices`, screenshots, view hierarchy, taps. Start **`mise run mobile:ios`** / **`mise run mobile:android`** in the background as needed. Does **not** replace **`maestro test`** above. |
 
 ### 4. Report
 
@@ -81,7 +88,7 @@ You have three MCP servers available. **Use them** — these are your eyes into 
 
 | MCP Server | Purpose | When to use |
 |------------|---------|-------------|
-| `maestro` | Mobile simulator access — screenshots, view hierarchy, tap, type, navigate, manage devices | Verifying mobile UI changes. Start the app first with `mise run mobile:ios` and `mise run mobile:android`. **Always test on both iOS and Android.** |
+| `maestro` | Mobile simulator access — screenshots, view hierarchy, tap, type, navigate, manage devices | **Cursor:** MCP is started by the IDE (`.cursor/mcp.json` → `maestro mcp`). Ensure `maestro` is on `PATH` (e.g. `mise run install` adds `~/.maestro/bin`). Use MCP tools; do not start a second `maestro mcp` for the agent. For mobile dev, run **`mise run mobile:ios`** / **`mobile:android`** (background). YAML under `maestro/` is for **`maestro test` / pre-deploy**. |
 | `cursor-ide-browser` | Web browser access — navigate, snapshot, click, fill, console messages, network requests | Verifying frontend at `localhost:3000` and Supabase Studio (get URL from `supabase status`). |
 | `user-context7` | Library documentation retrieval | When you need up-to-date API docs for any library (Expo, Tamagui, Next.js, Supabase, Sentry, etc.). |
 

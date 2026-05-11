@@ -1,6 +1,7 @@
 // OpenAI-specific Langfuse tracing utilities
 
 import type { Tracer, Usage, Message, TextContent, ImageContent, JSONSchema } from "./shared.ts";
+import { fetchWithRetry } from "./shared.ts";
 
 // Re-export shared types and classes for convenience
 export { Tracer, withTrace } from "./shared.ts";
@@ -141,7 +142,7 @@ export async function traceLLMOpenAI<T = unknown>(
       };
     }
 
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetchWithRetry("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -241,7 +242,7 @@ export async function streamLLMOpenAI(
       return { ...m, content: parts };
     });
 
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetchWithRetry("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -385,7 +386,7 @@ export async function traceLLMWithToolsOpenAI(
   const startTime = Date.now();
 
   try {
-    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+    const response = await fetchWithRetry('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -482,7 +483,7 @@ export async function traceImageEditOpenAI(
     formData.append("size", size);
     formData.append("n", String(n));
 
-    const response = await fetch("https://api.openai.com/v1/images/edits", {
+    const response = await fetchWithRetry("https://api.openai.com/v1/images/edits", {
       method: "POST",
       headers: { Authorization: `Bearer ${Deno.env.get("OPENAI_API_KEY")}` },
       body: formData,
@@ -537,7 +538,7 @@ export async function traceImageGenerateOpenAI(
   const startTime = Date.now();
 
   try {
-    const response = await fetch("https://api.openai.com/v1/images/generations", {
+    const response = await fetchWithRetry("https://api.openai.com/v1/images/generations", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

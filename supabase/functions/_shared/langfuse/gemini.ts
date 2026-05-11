@@ -1,6 +1,7 @@
 // Gemini-specific Langfuse tracing utilities
 
 import type { Tracer, Usage, Message, JSONSchema } from "./shared.ts";
+import { fetchWithRetry } from "./shared.ts";
 
 // Re-export shared types and classes for convenience
 export { Tracer, withTrace } from "./shared.ts";
@@ -181,7 +182,7 @@ export async function traceLLMGemini<T = unknown>(
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${Deno.env.get("GEMINI_API_KEY") ?? ""}`;
     
-    const response = await fetch(url, {
+    const response = await fetchWithRetry(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents, generationConfig }),
@@ -286,11 +287,16 @@ export async function streamLLMGemini(
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?key=${Deno.env.get("GEMINI_API_KEY") ?? ""}&alt=sse`;
     
-    const response = await fetch(url, {
+    const response = await fetchWithRetry(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents, generationConfig }),
     });
+
+    if (!response.ok) {
+      const errorText = await response.text();
+      throw new Error(`Gemini streaming API error (${response.status}): ${errorText}`);
+    }
 
     if (!response.body) throw new Error("No response body");
 
@@ -463,7 +469,7 @@ export async function traceLLMWithToolsGemini(
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${Deno.env.get('GEMINI_API_KEY') ?? ''}`;
     
-    const response = await fetch(url, {
+    const response = await fetchWithRetry(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -599,7 +605,7 @@ export async function traceImageEditGemini(
       imageConfig: { aspectRatio, imageSize: size },
     };
 
-    const response = await fetch(url, {
+    const response = await fetchWithRetry(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
@@ -679,7 +685,7 @@ export async function traceImageGenerateGemini(
       imageConfig: { aspectRatio, imageSize: size },
     };
 
-    const response = await fetch(url, {
+    const response = await fetchWithRetry(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({

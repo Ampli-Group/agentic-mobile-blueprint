@@ -1,0 +1,20 @@
+# Home screen — Expo Router `app/index.tsx` (`/` route).
+# Taps the Supabase integration test control (`testID: home-supabase-test`).
+# Regression / pre-deploy: `maestro test maestro/home.yaml`.
+# `gh-simtest` uses Maestro MCP on changed features only; it does not run this file by default.
+#
+# Prerequisites:
+# - Simulator/emulator with this app on the home screen (e.g. `mise run mobile:ios`).
+# - For Expo Go, keep `appId` as below. For dev client / `expo prebuild`, set `appId` to your
+#   ios.bundleIdentifier / Android applicationId (Expo Go on Android often uses host.exp.exponent).
+#
+# iOS + Expo Go:
+appId: host.exp.Exponent
+---
+- extendedWaitUntil:
+    visible: 'Integration Tests'
+    timeout: 120000
+- tapOn:
+    id: 'home-supabase-test'
+- waitForAnimationToEnd
+- takeScreenshot: home-after-supabase-tap

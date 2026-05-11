@@ -29,16 +29,17 @@ function ResultBadge({ result }: { result: TestResult | null }) {
   );
 }
 
-function TestSection({ onPress, loading, label, description, result }: {
+function TestSection({ onPress, loading, label, description, result, testID }: {
   onPress: () => void;
   loading: boolean;
   label: string;
   description: string;
   result: TestResult | null;
+  testID?: string;
 }) {
   return (
     <YStack gap="$2" mb="$5">
-      <Button size="$4" theme="active" onPress={onPress} disabled={loading}>
+      <Button size="$4" theme="active" onPress={onPress} disabled={loading} testID={testID}>
         {loading ? <Spinner /> : label}
       </Button>
       <Text col="$gray10" fos="$2" ta="center">{description}</Text>
@@ -141,7 +142,7 @@ function HomeContent({ disabledPostHog }: { disabledPostHog?: boolean }) {
           <Text fos="$6" fow="bold" ta="center" mb="$5">Integration Tests</Text>
 
           <TestSection onPress={testSupabase} loading={loading === 'supabase'} label="Test Supabase"
-            description="Database, Auth, Storage, Edge Functions" result={supabaseResult} />
+            description="Database, Auth, Storage, Edge Functions" result={supabaseResult} testID="home-supabase-test" />
 
           <TestSection onPress={testSentry} loading={loading === 'sentry'} label="Test Sentry"
             description="Error tracking and performance" result={sentryResult} />

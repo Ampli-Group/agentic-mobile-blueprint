@@ -129,3 +129,67 @@ export function withTrace<T>(options: TraceOptions, fn: (tracer: Tracer) => Prom
   return fn(tracer).finally(() => tracer.flush());
 }
 
+// =============================================================================
+// Fetch with Retry
+// =============================================================================
+
+const RETRYABLE_STATUS_CODES = new Set([429, 500, 502, 503, 504]);
+const MAX_RETRY_DELAY_MS = 30_000;
+
+export interface RetryOptions {
+  maxRetries?: number;
+  initialDelayMs?: number;
+}
+
+/**
+ * fetch() wrapper with exponential backoff for rate limits and transient errors.
+ *
+ * Retries on 429, 500, 502, 503, 504. Respects the Retry-After header.
+ * Non-retryable status codes (400, 401, 403 …) are returned as-is on the first attempt.
+ * After exhausting retries the final (failed) response is returned so the caller
+ * can still read the body and build a useful error message.
+ *
+ * Defaults: 3 retries, 1 s initial delay, 30 s cap.
+ */
+export async function fetchWithRetry(
+  url: string,
+  init: RequestInit,
+  { maxRetries = 3, initialDelayMs = 1_000 }: RetryOptions = {}
+): Promise<Response> {
+  let attempt = 0;
+
+  while (true) {
+    const response = await fetch(url, init);
+
+    if (!RETRYABLE_STATUS_CODES.has(response.status) || attempt >= maxRetries) {
+      return response;
+    }
+
+    // Drain the body so the underlying connection can be reused.
+    await response.body?.cancel();
+
+    const retryAfter = response.headers.get("retry-after");
+    let delayMs: number;
+
+    if (retryAfter) {
+      const seconds = Number(retryAfter);
+      // Retry-After is either a delta-seconds value or an HTTP-date string.
+      delayMs = isNaN(seconds)
+        ? Math.max(0, new Date(retryAfter).getTime() - Date.now())
+        : seconds * 1_000;
+    } else {
+      // Exponential backoff with ±25 % jitter.
+      const base = initialDelayMs * Math.pow(2, attempt);
+      delayMs = base * (0.75 + Math.random() * 0.5);
+    }
+
+    delayMs = Math.min(delayMs, MAX_RETRY_DELAY_MS);
+    attempt++;
+
+    console.warn(
+      `[fetchWithRetry] HTTP ${response.status} — retrying in ${Math.round(delayMs)} ms (attempt ${attempt}/${maxRetries})`
+    );
+    await new Promise<void>((resolve) => setTimeout(resolve, delayMs));
+  }
+}
+

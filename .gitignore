@@ -42,3 +42,6 @@ npm-debug.log*
 
 # Supabase (generated from template)
 supabase/config.toml
+.llmflows/
+.worktrees/
+flows/

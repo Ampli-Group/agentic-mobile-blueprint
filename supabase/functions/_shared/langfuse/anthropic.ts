@@ -1,6 +1,7 @@
 // Anthropic-specific Langfuse tracing utilities
 
 import type { Tracer, Usage, Message, JSONSchema } from "./shared.ts";
+import { fetchWithRetry } from "./shared.ts";
 
 // Re-export shared types and classes for convenience
 export { Tracer, withTrace } from "./shared.ts";
@@ -95,7 +96,7 @@ export async function traceLLMAnthropic<T = unknown>(
       };
     }
 
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
+    const response = await fetchWithRetry("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -174,7 +175,7 @@ export async function streamLLMAnthropic(
   const state: StreamState = { text: "", inputTokens: 0, outputTokens: 0 };
 
   try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
+    const response = await fetchWithRetry("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -336,7 +337,7 @@ export async function traceLLMWithToolsAnthropic(
       return m;
     });
 
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await fetchWithRetry('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
