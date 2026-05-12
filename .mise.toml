@@ -95,6 +95,17 @@ description = "Start Next.js production server"
 dir = "frontend"
 run = "npm run start"
 
+[tasks.studio]
+alias = "s"
+description = "Start Studio UI (mobile design workbench)"
+dir = "studio"
+run = "npm run dev"
+
+[tasks."studio:build"]
+description = "Build Studio for production"
+dir = "studio"
+run = "npm run build"
+
 [tasks.trigger]
 alias = "t"
 description = "Start Trigger.dev dev server"
@@ -123,6 +134,9 @@ echo ""
 echo "📱 Mobile:"
 cd mobile && npm outdated || true
 echo ""
+echo "🎨 Studio:"
+cd studio && npm outdated || true
+echo ""
 echo "⚡ Trigger:"
 cd trigger && npm outdated || true
 """
@@ -135,6 +149,9 @@ cd frontend && npm update
 echo ""
 echo "📱 Updating mobile..."
 cd mobile && npm update
+echo ""
+echo "🎨 Updating studio..."
+cd studio && npm update
 echo ""
 echo "⚡ Updating trigger..."
 cd trigger && npm update
