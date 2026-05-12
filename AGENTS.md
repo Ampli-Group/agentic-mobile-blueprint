@@ -62,12 +62,25 @@ Summarize what was done, what was verified, and include any screenshots or log o
 ```
 ├── frontend/          # Next.js web application
 ├── mobile/            # React Native (Expo) mobile app
+├── studio/            # Mobile design workbench (Vite + React)
 ├── supabase/          # Backend: database, auth, edge functions
 ├── trigger/           # Background jobs and workflows
 ├── workflows/         # GitHub Actions CI/CD
 ├── scripts/           # Setup and configuration scripts
 └── .agents/skills/    # Agent skills (coding patterns per layer)
 ```
+
+### Studio (Mobile Design Workbench)
+
+The `studio/` package is a local-first UI for prototyping mobile apps with an AI agent. Run it with `mise run studio`. It opens at `http://localhost:3100`.
+
+**How it works:**
+1. Enter your Cursor API key on the welcome screen (stored in browser localStorage only).
+2. The workbench has a **chat panel** (left) and a **device preview** (right).
+3. The preview is an iframe pointing at **Expo Web** — run `mise run mobile` in another terminal and press `w` for web.
+4. As the agent modifies code in `mobile/`, Expo HMR updates the preview live.
+
+**Security:** The API key stays in the browser. It is only sent to the Cursor API when you interact with the chat. This is acceptable for local-first development.
 
 ---
 

@@ -8,6 +8,7 @@ echo "📦 Installing npm dependencies..."
 (cd "$ROOT_DIR/mobile" && npm install) &
 (cd "$ROOT_DIR/frontend" && npm install) &
 (cd "$ROOT_DIR/trigger" && npm install) &
+(cd "$ROOT_DIR/studio" && npm install) &
 wait
 echo "✓ npm dependencies installed"
 
