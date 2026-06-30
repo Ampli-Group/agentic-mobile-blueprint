@@ -30,7 +30,7 @@
       "tamagui": "1.144.2"
     },
     "devDependencies": {
-      "@babel/core": "^7.26.0",
+      "@babel/core": "^7.29.6",
       "@types/react": "~19.1.0",
       "typescript": "~5.9.2"
     },
