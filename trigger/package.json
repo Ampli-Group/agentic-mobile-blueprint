@@ -7,7 +7,7 @@
     "deploy": "npx trigger.dev@latest deploy"
   },
   "dependencies": {
-    "@sentry/node": "^10.34.0",
+    "@sentry/node": "^10.69.0",
     "@trigger.dev/sdk": "4.4.0",
     "@supabase/supabase-js": "^2.49.0"
   },
